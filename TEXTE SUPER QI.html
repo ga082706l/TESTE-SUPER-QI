@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teste de QI — Avaliação Rápida</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --accent:#2b6ef6; --muted:#6b7280;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#f6f8fb 0%, #eef2ff 100%); color:#0f172a;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .container{max-width:980px;margin:40px auto;padding:20px;}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px;box-shadow:0 6px 20px rgba(43,110,246,0.18)}
+    h1{margin:0;font-size:26px}
+    p.lead{color:var(--muted);margin-top:6px}
+    main.card{background:var(--card);border-radius:14px;padding:28px;box-shadow:0 6px 30px rgba(15,23,42,0.06)}
+    .intro{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+    .how{line-height:1.6}
+    .cta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn{background:var(--accent);color:#fff;padding:12px 16px;border-radius:10px;border:0;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(43,110,246,0.18)}
+    .btn.secondary{background:transparent;color:var(--accent);border:1px solid rgba(43,110,246,0.12)}
+    .card-right{background:linear-gradient(180deg,rgba(43,110,246,0.07),rgba(124,58,237,0.03));padding:18px;border-radius:12px}
+    .meta{font-size:13px;color:var(--muted);margin-top:6px}
+    /* quiz */
+    .quiz{display:none;margin-top:18px}
+    .question-card{padding:18px;border-radius:12px;background:linear-gradient(180deg,var(--glass),#fff);box-shadow:0 6px 18px rgba(15,23,42,0.04)}
+    .q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .q-title{font-weight:700}
+    .options{display:grid;gap:10px}
+    .option{padding:12px;border-radius:10px;border:1px solid #e6eefb;cursor:pointer}
+    .option:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,0.04)}
+    .option.selected{border-color:var(--accent);background:linear-gradient(90deg,rgba(43,110,246,0.06),rgba(124,58,237,0.03))}
+    .nav{display:flex;justify-content:space-between;margin-top:14px}
+    .small{font-size:13px;color:var(--muted)}
+    /* result */
+    .result{display:none; margin-top:18px; text-align:center}
+    .result-card{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 8px 30px rgba(15,23,42,0.06)}
+    .iq-value{font-size:44px;font-weight:800;margin:6px 0}
+    .iq-phrase{font-weight:600;color:var(--muted)}
+    .pix-card{margin-top:14px;padding:12px;border-radius:10px;border:1px dashed rgba(15,23,42,0.06);display:flex;gap:10px;align-items:center;justify-content:space-between}
+    .copy{background:transparent;border:1px solid rgba(15,23,42,0.06);padding:8px 10px;border-radius:8px;cursor:pointer}
+    footer{margin-top:20px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:880px){
+      .intro{grid-template-columns:1fr}
+      .card-right{order:-1}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">QI</div>
+      <div>
+        <h1>Teste de QI — Avaliação Rápida</h1>
+        <p class="lead">Uma versão curta e divertida para estimar raciocínio lógico e padrão. Responda sem pressa — sem ajuda externa.</p>
+      </div>
+    </header>
+
+    <main class="card">
+      <section class="intro">
+        <div>
+          <h2>Como funciona</h2>
+          <p class="how">Este teste contém <strong>10 perguntas</strong> de raciocínio lógico, sequência numérica e padrões visuais. Para cada pergunta escolha a alternativa que você considera correta. Ao final, você receberá uma estimativa de QI baseada no seu acerto.</p>
+          <ol>
+            <li>Não use calculadora ou ajuda.</li>
+            <li>Responda com calma — o tempo médio é 5–15 minutos.</li>
+            <li>Este teste é para fins de entretenimento e estimativa — não substitui avaliações profissionalizadas.</li>
+          </ol>
+
+          <div class="cta">
+            <button class="btn" id="startBtn">Iniciar teste de QI</button>
+            <button class="btn secondary" id="rulesBtn">Ver instruções completas</button>
+          </div>
+        </div>
+
+        <aside class="card-right">
+          <h3>O que esperar</h3>
+          <p class="meta">10 perguntas — respostas de múltipla escolha — resultado rápido.</p>
+          <p class="meta">Ao final, mostramos uma estimativa de QI e dicas para próximos passos.</p>
+          <div style="margin-top:12px">
+            <strong>Dica:</strong>
+            <p class="meta">Leia as alternativas com atenção. Em perguntas visuais, foque em padrão e sequência.</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="quiz" id="quiz">
+        <div class="question-card">
+          <div class="q-head">
+            <div>
+              <div class="q-title" id="qTitle">Pergunta 1</div>
+              <div class="small" id="qProgress">1 / 10</div>
+            </div>
+            <div class="small" id="timer">Tempo: <span id="timeCount">--</span></div>
+          </div>
+
+          <div id="qText" style="margin-bottom:12px;font-weight:600">Texto da pergunta</div>
+          <div class="options" id="options"></div>
+
+          <div class="nav">
+            <button class="btn secondary" id="prevBtn">Anterior</button>
+            <div style="display:flex;gap:8px">
+              <button class="btn secondary" id="skipBtn">Pular</button>
+              <button class="btn" id="nextBtn">Próxima</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section class="result" id="result">
+        <div class="result-card">
+          <h2>Resultado</h2>
+          <div class="iq-value" id="iqValue">--</div>
+          <div class="iq-phrase" id="iqPhrase">Seu QI estimado</div>
+          <p class="meta" style="margin-top:10px">Obrigado por realizar o teste! Se gostou, compartilhe com amigos.</p>
+
+          <div class="pix-card" id="pixCard">
+            <div>
+              <div style="font-weight:700">Caso queira me ajudar</div>
+              <div class="small">Chave Pix:</div>
+              <div style="font-size:15px;margin-top:6px;font-weight:700" id="pixKey">pixnogates@gmail.com</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+              <button class="copy" id="copyPix">Copiar chave Pix</button>
+              <a id="pixQrBtn" class="copy" href="#" target="_blank">Abrir QR (Gerador)</a>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:8px;justify-content:center">
+            <button class="btn" id="retryBtn">Refazer teste</button>
+            <button class="btn secondary" id="shareBtn">Compartilhar resultado</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div>Feito com ♥ — Versão demonstrativa. Este teste é apenas uma estimativa.</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Questions array
+    const questions = [
+      {
+        q: "1) Sequência: 2, 4, 8, 16, ? Qual o próximo número?",
+        options: ["18","20","32","24"],
+        a: 2
+      },
+      {
+        q: "2) Qual figura completa a série: ○ ◑ ◔ ? (padrão: preenchimento aumenta metade cada vez)",
+        options: ["◕","●","◓","◒"],
+        a: 0
+      },
+      {
+        q: "3) Se TODOS os A são B, e alguns B são C, então é correto afirmar:",
+        options: ["Alguns C são A","Todos C são A","Todos A são C","Nenhuma das alternativas"],
+        a: 0
+      },
+      {
+        q: "4) Se hoje é terça, que dia será daqui a 100 dias?",
+        options: ["Sexta","Domingo","Quarta","Sábado"],
+        a: 1
+      },
+      {
+        q: "5) Número que completa a sequência: 1, 1, 2, 3, 5, ?",
+        options: ["8","7","10","6"],
+        a: 0
+      },
+      {
+        q: "6) João é mais alto que Pedro. Pedro é mais alto que Ana. Quem é o mais baixo?",
+        options: ["João","Pedro","Ana","Não é possível saber"],
+        a: 2
+      },
+      {
+        q: "7) Encontre o número que não pertence: 3, 9, 15, 21, 27, 34",
+        options: ["15","21","34","9"],
+        a: 2
+      },
+      {
+        q: "8) Se 5 máquinas fazem 5 peças em 5 minutos, quanto tempo 1 máquina demora para fazer 1 peça?",
+        options: ["1 minuto","5 minutos","25 minutos","Nenhuma das alternativas"],
+        a: 1
+      },
+      {
+        q: "9) Qual é a metade de 90%",
+        options: ["45%","50%","40%","35%"],
+        a: 0
+      },
+      {
+        q: "10) Se A > B e B = C, então:",
+        options: ["A > C","C > A","A = B","Indeterminado"],
+        a: 0
+      }
+    ];
+
+    // state
+    let current = 0;
+    const answers = new Array(questions.length).fill(null);
+    const startBtn = document.getElementById('startBtn');
+    const quizEl = document.getElementById('quiz');
+    const qTitle = document.getElementById('qTitle');
+    const qText = document.getElementById('qText');
+    const optionsEl = document.getElementById('options');
+    const qProgress = document.getElementById('qProgress');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const skipBtn = document.getElementById('skipBtn');
+    const resultEl = document.getElementById('result');
+    const iqValue = document.getElementById('iqValue');
+    const iqPhrase = document.getElementById('iqPhrase');
+    const retryBtn = document.getElementById('retryBtn');
+    const copyPix = document.getElementById('copyPix');
+    const pixKeyEl = document.getElementById('pixKey');
+    const pixQrBtn = document.getElementById('pixQrBtn');
+
+    function showIntro() {
+      quizEl.style.display = 'none';
+      resultEl.style.display = 'none';
+    }
+    function startQuiz(){
+      document.querySelector('.intro').scrollIntoView({behavior:'smooth'});
+      quizEl.style.display = 'block';
+      resultEl.style.display = 'none';
+      current = 0;
+      renderQuestion();
+    }
+    function renderQuestion(){
+      const q = questions[current];
+      qTitle.textContent = "Pergunta " + (current+1);
+      qProgress.textContent = (current+1) + " / " + questions.length;
+      qText.textContent = q.q;
+      optionsEl.innerHTML = '';
+      q.options.forEach((opt,i)=>{
+        const d = document.createElement('div');
+        d.className = 'option' + (answers[current]===i ? ' selected' : '');
+        d.textContent = opt;
+        d.addEventListener('click', ()=> {
+          answers[current] = i;
+          // highlight
+          [...optionsEl.children].forEach(c=>c.classList.remove('selected'));
+          d.classList.add('selected');
+        });
+        optionsEl.appendChild(d);
+      });
+      // update buttons
+      prevBtn.style.display = current===0 ? 'none' : 'inline-block';
+      nextBtn.textContent = current===questions.length-1 ? 'Finalizar' : 'Próxima';
+    }
+
+    prevBtn.addEventListener('click', ()=>{
+      if(current>0){ current--; renderQuestion(); }
+    });
+    nextBtn.addEventListener('click', ()=>{
+      if(current < questions.length-1){
+        current++; renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+    skipBtn.addEventListener('click', ()=>{
+      if(current < questions.length-1){ current++; renderQuestion(); }
+    });
+    startBtn.addEventListener('click', startQuiz);
+    document.getElementById('rulesBtn').addEventListener('click', ()=>{
+      alert("Instruções: Responda sem pressa. Não use calculadora. Este teste é apenas uma estimativa de QI.");
+    });
+
+    function finishQuiz(){
+      // calculate score
+      let score = 0;
+      for(let i=0;i<questions.length;i++){
+        if(answers[i]===questions[i].a) score++;
+      }
+      // map score (0-10) to IQ estimate 60-140
+      const iq = Math.round(60 + (score/ (questions.length) ) * 80);
+      iqValue.textContent = iq;
+      // phrase
+      let phrase = "Pontuação baixa";
+      if(iq>=130) phrase = "Excelente — desempenho superior";
+      else if(iq>=115) phrase = "Acima da média";
+      else if(iq>=90) phrase = "Média";
+      else phrase = "Abaixo da média";
+      iqPhrase.textContent = phrase + " — você acertou " + score + " de " + questions.length + " questões.";
+
+      // show result
+      quizEl.style.display = 'none';
+      resultEl.style.display = 'block';
+      resultEl.scrollIntoView({behavior:'smooth'});
+      // set Pix QR generator link (external generator)
+      const pix = encodeURIComponent(pixKeyEl.textContent.trim());
+      pixQrBtn.href = `https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=${pix}`;
+    }
+
+    retryBtn.addEventListener('click', ()=>{
+      for(let i=0;i<answers.length;i++) answers[i]=null;
+      startQuiz();
+    });
+
+    copyPix.addEventListener('click', async ()=>{
+      const text = pixKeyEl.textContent.trim();
+      try{
+        await navigator.clipboard.writeText(text);
+        copyPix.textContent = "Copiado!";
+        setTimeout(()=>copyPix.textContent = "Copiar chave Pix",1500);
+      } catch(e){
+        alert("Não foi possível copiar automaticamente. Selecione e copie manualmente: " + text);
+      }
+    });
+
+    // initial
+    showIntro();
+  </script>
+</body>
+</html>
